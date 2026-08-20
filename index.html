@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>La Brace — Wood-Fired Trattoria</title>
+<style>
+
+  /* ===== Base ===== */
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Verdana, sans-serif;
+    background-color: #1F1A17;
+    color: #3A2E28;
+  }
+
+  /* ===== Page frame (mimics the card layout in the sample) ===== */
+  .page {
+    width: 420px;
+    margin: 40px auto;      /* margin shorthand — centers the card */
+    background-color: #F1E7D3;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    overflow: hidden;
+  }
+
+  /* ===== Header ===== */
+  header {
+    background-color: #6B1E14;                 /* background-color */
+    background-image: linear-gradient(135deg, #6B1E14, #A6402E); /* background-image */
+    background-repeat: no-repeat;               /* background-repeat */
+    padding-top: 18px;                          /* padding-top */
+    padding-bottom: 18px;
+    padding-left: 20px;                         /* padding-left */
+    padding-right: 20px;
+    text-align: center;                         /* text-align */
+  }
+
+  header .brand {
+    font-family: Georgia, 'Times New Roman', serif;  /* font-family */
+    font-style: italic;                               /* font-style */
+    font-weight: bolder;                              /* font-weight */
+    font-size: xx-large;                              /* font-size */
+    color: #F1E7D3;                                   /* color */
+    letter-spacing: 3px;                              /* letter-spacing */
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.6);         /* text-shadow */
+  }
+
+  header .tagline {
+    margin-top: 4px;
+    margin-bottom: 0;
+    color: #E8C77A;
+    font-size: small;
+    text-decoration: underline;   /* text-decoration */
+    letter-spacing: 2px;
+  }
+
+  /* ===== Nav tabs ===== */
+  nav {
+    display: block;              /* display */
+    background-color: #3A2E28;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  nav ul {
+    list-style-type: none;       /* list-style-type */
+    margin: 0;
+    padding: 0;
+    display: block;
+    text-align: center;
+  }
+
+  nav ul li {
+    display: inline;             /* display: inline turns list items into a tab row */
+    margin-left: 14px;
+    margin-right: 14px;
+  }
+
+  nav a:link    { color: #E8C77A; text-decoration: none; }         /* :link */
+  nav a:visited { color: #C9A24B; text-decoration: none; }         /* :visited */
+  nav a:hover   { color: #F1E7D3; text-decoration: underline; }    /* :hover */
+  nav a:active  { color: #A6402E; }                                 /* :active */
+
+  nav a {
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+  }
+
+  /* ===== Welcome / description block ===== */
+  .welcome {
+    margin-top: 20px;
+    margin-bottom: 20px;
+    margin-left: 25px;             /* margin-left */
+    margin-right: 25px;            /* margin-right */
+    padding: 15px;
+    background-color: #FFFFFF;
+    border: 1px dashed #A6402E;
+    text-align: justify;
+    font-size: 13px;
+    line-height: 1.5em;
+    color: #3A2E28;
+  }
+
+  .welcome b { color: #6B1E14; }
+
+  /* ===== Cuisine / menu-category icon strip ===== */
+  .categories {
+    display: block;
+    padding-left: 20px;
+    padding-right: 20px;
+    padding-bottom: 20px;
+  }
+
+  .categories .row {
+    display: block;
+    text-align: center;
+  }
+
+  .cat-item {
+    display: inline-block;         /* display: inline-block */
+    width: 90px;                   /* width */
+    height: 100px;                 /* height */
+    margin: 6px;
+    background-color: #3A2E28;
+    color: #F1E7D3;
+    vertical-align: top;
+    padding-top: 10px;
+    text-align: center;
+  }
+
+  .cat-item .icon {
+    font-size: 30px;
+  }
+
+  .cat-item .label {
+    margin-top: 6px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: bold;
+    color: #E8C77A;
+  }
+
+  /* ===== "Meet the kitchen" three-column section ===== */
+  .story {
+    background-color: #2B2321;
+    padding-top: 25px;
+    padding-bottom: 25px;
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  .story h3 {
+    text-align: center;
+    color: #E8C77A;
+    font-family: Georgia, serif;
+    font-style: italic;
+    letter-spacing: 1px;
+    margin-top: 0;
+    margin-bottom: 18px;
+  }
+
+  .story .col {
+    display: inline-block;
+    width: 30%;
+    vertical-align: top;
+    padding-left: 5px;
+    padding-right: 5px;
+    text-align: center;
+  }
+
+  .story .avatar {
+    width: 70px;
+    height: 70px;
+    background-color: #6B1E14;
+    border-radius: 50%;
+    display: block;
+    margin: 0 auto 8px auto;
+  }
+
+  .story h4 {
+    color: #F1E7D3;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .story p {
+    color: #C9BEB2;
+    font-size: 11px;
+    line-height: 1.4em;
+    margin-top: 0;
+  }
+
+  /* ===== Signature dishes list ===== */
+  .menu-list {
+    padding: 20px 25px;
+    background-color: #F1E7D3;
+  }
+
+  .menu-list h3 {
+    font-family: Georgia, serif;
+    font-style: italic;
+    color: #6B1E14;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+
+  .menu-list ul {
+    list-style-type: circle;       /* list-style-type: circle */
+    padding-left: 20px;
+    margin: 0;
+  }
+
+  .menu-list li {
+    font-size: 13px;
+    margin-bottom: 8px;
+    color: #3A2E28;
+  }
+
+  .menu-list li span.price {
+    float: right;
+    color: #A6402E;
+    font-weight: bold;
+  }
+
+  /* ===== Footer ===== */
+  footer {
+    background-color: #1F1A17;
+    color: #C9BEB2;
+    text-align: center;
+    padding-top: 14px;
+    padding-bottom: 14px;
+    font-size: 11px;
+  }
+
+  footer .addr { letter-spacing: 1px; }
+  footer .copy { margin-top: 4px; color: #7A6F65; }
+
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <header>
+    <div class="brand">La Brace</div>
+    <p class="tagline">WOOD&#8209;FIRED &nbsp;•&nbsp; TRATTORIA</p>
+  </header>
+
+  <nav>
+    <ul>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#kitchen">Kitchen</a></li>
+      <li><a href="#reserve">Reserve</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="welcome">
+    <b>Since 1998</b>, La Brace has served slow-cooked, wood-fired Italian
+    fare in the heart of the old quarter. Every dish leaves our oven with
+    the same smoke and char our founder learned to coax from flame over
+    two decades ago.
+  </div>
+
+  <div class="categories">
+    <div class="row">
+      <div class="cat-item">
+        <div class="icon">&#127829;</div>
+        <div class="label">Pizza</div>
+      </div>
+      <div class="cat-item">
+        <div class="icon">&#127837;</div>
+        <div class="label">Pasta</div>
+      </div>
+      <div class="cat-item">
+        <div class="icon">&#127991;</div>
+        <div class="label">Grill</div>
+      </div>
+      <div class="cat-item">
+        <div class="icon">&#127866;</div>
+        <div class="label">Wine</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="story" id="kitchen">
+    <h3>Behind the Fire</h3>
+    <div class="col">
+      <div class="avatar"></div>
+      <h4>Head Chef</h4>
+      <p>Trained in Naples, brings a wood-oven pizza tradition passed
+      down three generations.</p>
+    </div>
+    <div class="col">
+      <div class="avatar"></div>
+      <h4>Sommelier</h4>
+      <p>Curates our all-Italian cellar, pairing every course with a
+      regional glass.</p>
+    </div>
+    <div class="col">
+      <div class="avatar"></div>
+      <h4>Pastry Chef</h4>
+      <p>Makes the tiramisu and cannoli fresh every morning, no
+      exceptions.</p>
+    </div>
+  </div>
+
+  <div class="menu-list" id="menu">
+    <h3>Signature Dishes</h3>
+    <ul>
+      <li>Margherita, San Marzano, buffalo mozzarella <span class="price">$14</span></li>
+      <li>Tagliatelle al ragù, 6-hour braise <span class="price">$18</span></li>
+      <li>Grilled branzino, lemon &amp; herb <span class="price">$24</span></li>
+      <li>Tiramisu, espresso-soaked <span class="price">$8</span></li>
+    </ul>
+  </div>
+
+  <footer id="contact">
+    <div class="addr">12 Forno Lane, Old Quarter</div>
+    <div class="copy">&copy; 2020-2026 La Brace Trattoria. All Rights Reserved.</div>
+  </footer>
+
+</div>
+
+</body>
+</html>
